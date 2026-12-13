@@ -1,0 +1,2407 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Хроники истории — Визуальная новелла</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-parchment: #dfd6c7;
+      --bg-surface: #ece5d8;
+      --bg-warm: #e4dccd;
+      --text-primary: #26211d;
+      --text-secondary: #5c534a;
+      --accent-burgundy: #6e2c3e;
+      --accent-burgundy-dark: #54202e;
+      --accent-gold: #9a783a;
+      --border-stone: #cdc2b0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background-color: var(--bg-parchment);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-serif-renaissance {
+      font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    }
+
+    .panel-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-stone);
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(34, 29, 26, 0.05);
+    }
+
+    .panel-warm {
+      background-color: var(--bg-warm);
+      border: 1px solid var(--border-stone);
+      border-radius: 12px;
+    }
+
+    /* Придворно-бархатный стиль XVI века для окон внутри самой истории */
+    .court-frame {
+      background: linear-gradient(175deg, rgba(28, 15, 21, 0.96) 0%, rgba(15, 9, 13, 0.98) 100%);
+      border: 1px solid rgba(208, 168, 92, 0.55);
+      box-shadow:
+        inset 0 0 0 1px rgba(126, 37, 58, 0.45),
+        0 14px 36px rgba(0, 0, 0, 0.65);
+      border-radius: 14px;
+      color: #f7efe2;
+    }
+
+    .court-nameplate {
+      background: linear-gradient(90deg, rgba(89, 24, 40, 0.97) 0%, rgba(42, 16, 24, 0.97) 100%);
+      border: 1px solid rgba(214, 174, 98, 0.65);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      border-radius: 10px;
+      color: #f8e8c8;
+    }
+
+    .court-chip {
+      background: rgba(18, 11, 15, 0.86);
+      border: 1px solid rgba(208, 168, 92, 0.45);
+      border-radius: 999px;
+      color: #f6ebd5;
+    }
+
+    .court-btn {
+      background: linear-gradient(180deg, #8b2b43 0%, #63192c 100%);
+      border: 1px solid rgba(218, 180, 106, 0.65);
+      color: #fff8ea;
+      border-radius: 10px;
+      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .court-btn:hover:not(:disabled) {
+      background: linear-gradient(180deg, #96304a 0%, #6d1d31 100%);
+      box-shadow: 0 4px 14px rgba(139, 43, 67, 0.28);
+    }
+
+    .court-btn:active:not(:disabled) {
+      background: linear-gradient(180deg, #762338 0%, #561425 100%);
+    }
+
+    .court-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .court-btn-subtle {
+      background: rgba(24, 14, 19, 0.88);
+      border: 1px solid rgba(208, 168, 52, 0.4);
+      color: #f3e6cf;
+      border-radius: 10px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .court-btn-subtle:hover:not(:disabled) {
+      background: rgba(58, 22, 33, 0.92);
+      border-color: rgba(226, 189, 115, 0.75);
+    }
+
+    .btn-primary-vn {
+      background-color: var(--accent-burgundy);
+      color: #fffdf9;
+      border-radius: 10px;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary-vn:hover:not(:disabled) {
+      background-color: var(--accent-burgundy-dark);
+      box-shadow: 0 4px 12px rgba(117, 38, 57, 0.16);
+    }
+
+    .btn-primary-vn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary-vn {
+      background-color: #e6decf;
+      color: var(--text-primary);
+      border: 1px solid var(--border-stone);
+      border-radius: 10px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-secondary-vn:hover:not(:disabled) {
+      background-color: #dcd2c1;
+      border-color: #b8aa94;
+    }
+
+    .btn-secondary-vn:hover:not(:disabled) {
+      background-color: #f3ece0;
+      border-color: #c8ba9e;
+    }
+
+    .btn-secondary-vn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    /* Мягкие, ненавязчивые переходы без резкого мигания или ярких вспышек */
+    @keyframes calmBgSettle {
+      0% {
+        opacity: 0.86;
+      }
+      100% {
+        opacity: 1;
+      }
+    }
+
+    @keyframes calmSpriteSettle {
+      0% {
+        opacity: 0.82;
+      }
+      100% {
+        opacity: 1;
+      }
+    }
+
+    .vn-stage {
+      position: relative;
+      width: 100%;
+      min-height: 100dvh;
+      overflow: hidden;
+      background-color: #140e10;
+    }
+
+    .vn-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      animation: calmBgSettle 0.45s ease-out forwards;
+    }
+
+    /* Мягкое нижнее затемнение объединяет край полуростового спрайта с нижним окном текста */
+    .vn-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(14, 10, 13, 0.48) 0%,
+        rgba(14, 10, 13, 0.12) 34%,
+        rgba(14, 10, 13, 0.62) 66%,
+        rgba(11, 7, 10, 0.98) 100%
+      );
+      pointer-events: none;
+    }
+
+    .vn-bottom-blend {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: clamp(190px, 30dvh, 300px);
+      z-index: 15;
+      background: linear-gradient(
+        to top,
+        rgba(11, 7, 10, 0.98) 0%,
+        rgba(12, 8, 11, 0.86) 52%,
+        rgba(12, 8, 11, 0) 100%
+      );
+      pointer-events: none;
+    }
+
+    .vn-characters {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: clamp(136px, 21dvh, 215px);
+      pointer-events: none;
+      animation: calmSpriteSettle 0.35s ease-out forwards;
+    }
+
+    /* Плавное растворение нижнего края поясного портрета, чтобы не было резкой линии обрезки */
+    .vn-sprite-half {
+      max-height: clamp(330px, 57dvh, 550px);
+      max-width: 90vw;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      object-position: bottom center;
+      flex-shrink: 0;
+      -webkit-mask-image: linear-gradient(to bottom, #000 72%, rgba(0, 0, 0, 0.55) 88%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 72%, rgba(0, 0, 0, 0.55) 88%, transparent 100%);
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.72));
+      transition: filter 0.32s ease, opacity 0.32s ease;
+    }
+
+    .vn-sprite-pair-half {
+      max-height: clamp(320px, 55dvh, 530px);
+      max-width: 47vw;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      object-position: bottom center;
+      flex-shrink: 0;
+      -webkit-mask-image: linear-gradient(to bottom, #000 72%, rgba(0, 0, 0, 0.55) 88%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 72%, rgba(0, 0, 0, 0.55) 88%, transparent 100%);
+      transition: filter 0.32s ease, opacity 0.32s ease;
+    }
+
+    .sprite-active {
+      opacity: 1;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.78));
+    }
+
+    /* Тень/приглушение того, кто сейчас не говорит в диалоге */
+    .sprite-muted {
+      opacity: 0.58;
+      filter: brightness(0.48) contrast(1.04) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.85));
+    }
+
+    /* Гардеробная с фоном Garderob.jpg и фигурой в полный рост */
+    .wardrobe-stage {
+      position: relative;
+      width: 100%;
+      min-height: 100dvh;
+      background-color: #160e12;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-x: hidden;
+    }
+
+    .wardrobe-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .wardrobe-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(
+        to bottom,
+        rgba(14, 9, 12, 0.44) 0%,
+        rgba(14, 9, 12, 0.1) 42%,
+        rgba(12, 7, 10, 0.82) 100%
+      );
+      pointer-events: none;
+    }
+
+    .wardrobe-figure-wrap {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0.4rem 1rem 0.25rem;
+      pointer-events: none;
+    }
+
+    .vn-sprite-full {
+      max-height: clamp(300px, 50dvh, 500px);
+      max-width: 88vw;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      object-position: bottom center;
+      flex-shrink: 0;
+      filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.78));
+      transition: opacity 0.28s ease;
+      animation: calmSpriteSettle 0.3s ease-out forwards;
+    }
+
+    .fallback-box {
+      width: 100%;
+      height: 100%;
+      min-height: 140px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      background: linear-gradient(155deg, #efe7d6 0%, #e1d4bc 100%);
+      color: #4a4139;
+    }
+
+    .fallback-sprite {
+      min-width: 150px;
+      min-height: 210px;
+      border-radius: 12px;
+      border: 1px solid rgba(169, 129, 55, 0.45);
+      background: rgba(255, 253, 249, 0.92);
+      color: #221d1a;
+      padding: 0.75rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    @keyframes toastAnim {
+      0% { opacity: 0; transform: translateY(8px); }
+      14% { opacity: 1; transform: translateY(0); }
+      86% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-6px); }
+    }
+
+    .toast-notice {
+      animation: toastAnim 2.8s ease forwards;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="min-h-dvh flex flex-col">
+    <div class="p-6 text-center text-sm text-[#635a52]">Загрузка «Хроник истории»...</div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'chronicles_of_history_platform_v1';
+      const COOLDOWN_MS = 5 * 60 * 60 * 1000; // 5 часов
+      const BASE_RAW_URL = 'https://raw.githubusercontent.com/pluxuryss/Chronicles-of-History-/main/';
+
+      const ASSETS = {
+        cover: BASE_RAW_URL + 'Oblizka.jpg',
+        paris: BASE_RAW_URL + 'Paris9,16.jpg',
+        carriage: BASE_RAW_URL + 'Kareta.gif',
+        gallery: BASE_RAW_URL + 'Galerea.jpg',
+        chambers: BASE_RAW_URL + 'Chambers.jpg',
+        wardrobe: BASE_RAW_URL + 'Garderob.jpg',
+        maid: BASE_RAW_URL + 'Sluzanka.png',
+        diana: BASE_RAW_URL + 'Diana.png',
+        e_full_blue: BASE_RAW_URL + 'E,blue.png',
+        e_full_pink: BASE_RAW_URL + 'E,pink.png',
+        e_full_red: BASE_RAW_URL + 'E,red.png',
+        e_half_blue: BASE_RAW_URL + 'E,half,blue.png',
+        e_half_pink: BASE_RAW_URL + 'E,half,pink.png',
+        e_half_red: BASE_RAW_URL + 'E,half,red.png'
+      };
+
+      const OUTFITS_CATALOG = {
+        blue: {
+          id: 'blue',
+          name: 'Базовая барыня',
+          colorLabel: 'Синее платье',
+          price: 0,
+          statText: 'Без доп. стата',
+          stat: null,
+          sayLine: 'Останусь пока в прежнем',
+          fullImg: ASSETS.e_full_blue,
+          halfImg: ASSETS.e_half_blue
+        },
+        pink: {
+          id: 'pink',
+          name: 'Нежный цветок',
+          colorLabel: 'Розовое платье',
+          price: 2,
+          statText: '+1 ❤️ Страсть',
+          stat: { passion: 1 },
+          sayLine: 'Так-то лучше',
+          fullImg: ASSETS.e_full_pink,
+          halfImg: ASSETS.e_half_pink
+        },
+        red: {
+          id: 'red',
+          name: 'Гордый красный',
+          colorLabel: 'Красное платье',
+          price: 3,
+          statText: '+1 👑 Власть',
+          stat: { power: 1 },
+          sayLine: 'Так-то лучше',
+          fullImg: ASSETS.e_full_red,
+          halfImg: ASSETS.e_half_red
+        }
+      };
+
+      const STORIES_CATALOG = [
+        {
+          id: 'crown_chronicles',
+          title: 'Тень Валуа',
+          era: 'Флорентийка при дворе Франциска и Генриха • XVI век',
+          available: true,
+          seasons: 1,
+          episodesPerSeason: 1,
+          shortDesc: 'История о юной флорентийке, оказавшейся при блестящем и коварном дворе французских королей XVI века.',
+          fullDesc: 'История о юной флорентийке, прибывшей из Италии ко двору королей Франциска и Генриха в XVI веке. В мире пышных церемоний, скрытых союзов и придворного соперничества ей предстоит найти собственный голос, удержать достоинство и понять, какую цену стоит влияние во Франции.'
+        },
+        {
+          id: 'court_shadows',
+          title: 'Тени королевского двора',
+          era: 'Франция • XVI век',
+          available: false,
+          seasons: 1,
+          episodesPerSeason: 1,
+          shortDesc: 'Придворные тайны и союзы эпохи Ренессанса. История в разработке.',
+          fullDesc: 'История готовится к выходу. Вы сможете выбрать сезон и серию или начать прохождение с самого начала.'
+        },
+        {
+          id: 'northern_keeps',
+          title: 'Хроники северных замков',
+          era: 'Европа • XVI век',
+          available: false,
+          seasons: 1,
+          episodesPerSeason: 1,
+          shortDesc: 'Дипломатия и судьбы старинных родов. История в разработке.',
+          fullDesc: 'История готовится к выходу. Вы сможете выбрать сезон и серию или начать прохождение с самого начала.'
+        }
+      ];
+
+      const WORLD_HISTORY_BANK = [
+        {
+          era: 'Древний мир',
+          question: 'Какая река сыграла ключевую роль в развитии земледелия и цивилизации Древнего Египта?',
+          options: ['Евфрат', 'Нил', 'Инд', 'Тигр'],
+          correct: 1,
+          note: 'Ежегодные разливы Нила орошали долину и оставляли плодородный ил.'
+        },
+        {
+          era: 'Античность',
+          question: 'Кто был учителем Александра Македонского в его юные годы?',
+          options: ['Сократ', 'Платон', 'Аристотель', 'Геродот'],
+          correct: 2,
+          note: 'Философ Аристотель преподавал Александру философию, политику и естественные науки.'
+        },
+        {
+          era: 'Средневековье',
+          question: 'Какой документ 1215 года в Англии ограничил королевский произвол?',
+          options: ['Великая хартия вольностей', 'Вестфальский мир', 'Золотая булла', 'Салическая правда'],
+          correct: 0,
+          note: 'Великая хартия вольностей закрепила ряд прав знати и свободных подданных.'
+        },
+        {
+          era: 'Возрождение и XVI век',
+          question: 'Какой французский король XVI века покровительствовал искусствам эпохи Ренессанса и пригласил Леонардо да Винчи?',
+          options: ['Людовик XI', 'Франциск I', 'Карл IX', 'Генрих IV'],
+          correct: 1,
+          note: 'Франциск I активно развивал дворцовую культуру и художественные начинания XVI века.'
+        },
+        {
+          era: 'Великие географические открытия',
+          question: 'Какая экспедиция совершила первое кругосветное плавание (завершённое в 1522 году)?',
+          options: ['Экспедиция Васко да Гамы', 'Экспедиция Фернана Магеллана', 'Экспедиция Джеймса Кука', 'Экспедиция Фрэнсиса Дрейка'],
+          correct: 1,
+          note: 'Плавание началось под руководством Магеллана и завершилось под командованием Элькано.'
+        },
+        {
+          era: 'История Италии и Франции',
+          question: 'Из какого знатного флорентийского рода происходила Екатерина Медичи?',
+          options: ['Медичи', 'Борджиа', 'Висконти', 'Сфорца'],
+          correct: 0,
+          note: 'Екатерина происходила из влиятельной флорентийской семьи Медичи.'
+        },
+        {
+          era: 'Новое время',
+          question: 'В каком году был основан Санкт-Петербург?',
+          options: ['В 1503 году', 'В 1603 году', 'В 1703 году', 'В 1803 году'],
+          correct: 2,
+          note: 'Санкт-Петербург был основан в мае 1703 года.'
+        }
+      ];
+
+      /**
+       * mood:
+       * - 'everyday' — спокойная придворная/повседневная мелодия XVI века
+       * - 'tension' — напряжённая, сдержанно-тревожная мелодия при появлении Дианы и конфронтации
+       */
+      const EPISODE_1_SCENES = [
+        // 1. Париж — мысли о переезде из Италии и будущем короле (без спрайта героини)
+        {
+          id: 'paris_1',
+          bg: 'paris',
+          mood: 'everyday',
+          speaker: 'Екатерина',
+          spriteMode: 'none',
+          text: '«Париж встречает меня неспешным утренним светом и сыроватым дыханием реки. Италия осталась за спиной — вместе с привычными улицами, знакомыми голосами и прежней жизнью».'
+        },
+        {
+          id: 'paris_2',
+          bg: 'paris',
+          mood: 'everyday',
+          speaker: 'Екатерина',
+          spriteMode: 'none',
+          text: '«Переезд во Францию — не просто смена дома. Здесь иной порядок, иная речь и двор, где каждое слово взвешивают заранее».'
+        },
+        {
+          id: 'paris_3',
+          bg: 'paris',
+          mood: 'everyday',
+          speaker: 'Екатерина',
+          spriteMode: 'none',
+          text: '«Я покинула родные края не ради праздного любопытства. Впереди — чужая земля, на которой мне предстоит научиться стоять твёрдо».'
+        },
+        {
+          id: 'paris_4',
+          bg: 'paris',
+          mood: 'everyday',
+          speaker: 'Екатерина',
+          spriteMode: 'none',
+          text: '«И рядом с этой новой жизнью — фигура будущего короля. Каким он встретит меня? Сдержанным и гордым или увлечённым совсем иными заботами?»'
+        },
+        {
+          id: 'paris_5',
+          bg: 'paris',
+          mood: 'everyday',
+          speaker: 'Екатерина',
+          spriteMode: 'none',
+          text: '«В королевском доме судьбы переплетаются тесно и непросто. Мне нельзя ошибиться ни в первом шаге, ни в первых словах».'
+        },
+
+        // 2. Подъезжающая карета — продолжение мыслей героини (без спрайта героини)
+        {
+          id: 'carriage_1',
+          bg: 'carriage',
+          mood: 'everyday',
+          speaker: 'Екатерина',
+          spriteMode: 'none',
+          text: '«Карета катится по каменным плитам, и мерный стук колёс будто отсчитывает минуты до встречи с новым миром».'
+        },
+        {
+          id: 'carriage_2',
+          bg: 'carriage',
+          mood: 'everyday',
+          speaker: 'Екатерина',
+          spriteMode: 'none',
+          text: '«За окном мелькают стены и улицы, а в груди копится тихое, собранное напряжение. Внешне я спокойна, но внутри каждая мысль обострена».'
+        },
+        {
+          id: 'carriage_3',
+          bg: 'carriage',
+          mood: 'everyday',
+          speaker: 'Екатерина',
+          spriteMode: 'none',
+          text: '«Будущий король и его окружение уже живут своим течением. Мне предстоит войти в него так, чтобы не потерять себя».'
+        },
+        {
+          id: 'carriage_4',
+          bg: 'carriage',
+          mood: 'everyday',
+          speaker: 'Екатерина',
+          spriteMode: 'none',
+          text: '«Колёса замедляют ход. Скоро карета остановится у дворцовых сводов, и размышления уступят первым живым встречам».'
+        },
+
+        // 3. Лувр / галерея: вход, тишина, осмотр, появление тихой служанки и проводы в покои
+        {
+          id: 'louvre_1',
+          bg: 'gallery',
+          mood: 'everyday',
+          speaker: '',
+          spriteMode: 'none',
+          text: 'Екатерина входит в галерею Лувра. Высокие своды и длинные оконные пролёты наполняют пространство приглушённым светом.'
+        },
+        {
+          id: 'louvre_2',
+          bg: 'gallery',
+          mood: 'everyday',
+          speaker: 'Екатерина',
+          spriteMode: 'catherine_half',
+          text: '«Вокруг тихо. Ни суеты, ни громких приветствий — только шаги по каменному полу и строгая торжественность зала».'
+        },
+        {
+          id: 'louvre_3',
+          bg: 'gallery',
+          mood: 'everyday',
+          speaker: 'Екатерина',
+          spriteMode: 'catherine_half',
+          text: '«Я медленно осматриваюсь: гобелены, высокие окна, массивная мебель. Зал выглядит так, словно хранит не одну тайну».'
+        },
+        {
+          id: 'louvre_4',
+          bg: 'gallery',
+          mood: 'everyday',
+          speaker: '',
+          spriteMode: 'none',
+          text: 'В тишине галереи вдруг раздаются лёгкие, почти неслышные шаги — к Екатерине подходит тихая служанка, приставленная к её покоям.'
+        },
+        {
+          id: 'louvre_5',
+          bg: 'gallery',
+          mood: 'everyday',
+          speaker: 'Служанка',
+          spriteMode: 'maid',
+          text: 'Простите, мадам, что нарушила тишину... Я приставлена к вашим покоям. Позвольте поприветствовать вас в Лувре.'
+        },
+        {
+          id: 'louvre_6',
+          bg: 'gallery',
+          mood: 'everyday',
+          speaker: 'Екатерина',
+          spriteMode: 'catherine_half',
+          text: 'Благодарю тебя. Здесь так тихо, что твой голос прозвучал совсем рядом.'
+        },
+        {
+          id: 'louvre_7',
+          bg: 'gallery',
+          mood: 'everyday',
+          speaker: 'Служанка',
+          spriteMode: 'maid',
+          text: 'В галерее порой бывает прохладно и тихо до прихода придворных. Ваши личные покои уже готовы — пройдёмте за мной, мадам, я вас провожу.'
+        },
+        {
+          id: 'louvre_8',
+          bg: 'gallery',
+          mood: 'everyday',
+          speaker: 'Екатерина',
+          spriteMode: 'catherine_half',
+          text: 'Хорошо. Пойдём — мне хочется осмотреться в покоях и привести себя в порядок.'
+        },
+
+        // 4. Личные покои и гардеробная
+        {
+          id: 'chambers_1',
+          bg: 'chambers',
+          mood: 'everyday',
+          speaker: '',
+          spriteMode: 'none',
+          text: 'Служанка провожает Екатерину в личные покои и бесшумно притворяет дверь, оставляя её в спокойной обстановке.'
+        },
+        {
+          id: 'chambers_2',
+          bg: 'chambers',
+          mood: 'everyday',
+          speaker: 'Екатерина',
+          spriteMode: 'catherine_half',
+          text: '«Я осматриваюсь по сторонам: мягкий свет, тяжёлые портьеры, тёплый камень. Наконец можно перевести дух после дороги».'
+        },
+        {
+          id: 'chambers_3',
+          bg: 'chambers',
+          mood: 'everyday',
+          speaker: 'Служанка',
+          spriteMode: 'maid',
+          text: 'Если пожелаете, мадам, в гардеробной подготовлены наряды. Вы можете сменить платье или остаться в прежнем.'
+        },
+        {
+          id: 'chambers_4',
+          bg: 'chambers',
+          mood: 'everyday',
+          speaker: 'Екатерина',
+          spriteMode: 'catherine_half',
+          text: '«Пожалуй, загляну в гардеробную и решу, сменить ли мне наряд или остаться в своём прежнем синем платье».'
+        },
+        {
+          id: 'wardrobe_select',
+          bg: 'wardrobe',
+          mood: 'everyday',
+          speaker: 'Екатерина',
+          spriteMode: 'wardrobe_full',
+          isWardrobeSelect: true,
+          text: '«Рассмотрю наряды в гардеробной: бесплатное синее “Базовая барыня”, нежно-розовое “Нежный цветок” или яркое красное “Гордый красный”».'
+        },
+        {
+          id: 'wardrobe_reaction',
+          bg: 'wardrobe',
+          mood: 'everyday',
+          speaker: 'Екатерина',
+          spriteMode: 'catherine_half',
+          isWardrobeReaction: true,
+          text: 'Останусь пока в прежнем.'
+        },
+
+        // 5. Выход из покоев в галерею, звук каблуков, Диана де Пуатье со свитой и выбор ответа на стат
+        {
+          id: 'exit_1',
+          bg: 'gallery',
+          mood: 'everyday',
+          speaker: '',
+          spriteMode: 'catherine_half',
+          text: 'Екатерина выходит из покоев обратно в галерею, держа осанку ровно и спокойно.'
+        },
+        {
+          id: 'exit_2',
+          bg: 'gallery',
+          mood: 'tension',
+          speaker: '',
+          spriteMode: 'catherine_half',
+          text: 'Вдруг по каменным плитам галереи раздаётся отчётливый, уверенный звук каблуков — кто-то приближается не спеша и властно.'
+        },
+        {
+          id: 'diana_1',
+          bg: 'gallery',
+          mood: 'tension',
+          speaker: '',
+          spriteMode: 'catherine_and_diana_half',
+          activeSpeaker: '',
+          text: 'В галерее появляется Диана де Пуатье в сопровождении свиты. Её взгляд скользит по Екатерине холодно и оценивающе.'
+        },
+        {
+          id: 'diana_2',
+          bg: 'gallery',
+          mood: 'tension',
+          speaker: 'Диана де Пуатье',
+          spriteMode: 'catherine_and_diana_half',
+          activeSpeaker: 'Диана де Пуатье',
+          text: 'Так вот какая она — гостья из Италии. При французском дворе быстро понимают, что одного имени недостаточно, чтобы удержаться на виду.'
+        },
+        {
+          id: 'diana_3',
+          bg: 'gallery',
+          mood: 'tension',
+          speaker: 'Екатерина',
+          spriteMode: 'catherine_and_diana_half',
+          activeSpeaker: 'Екатерина',
+          text: 'Я приехала не за чужим одобрением, а чтобы достойно встретить то, что уготовано судьбой.'
+        },
+        {
+          id: 'diana_4',
+          bg: 'gallery',
+          mood: 'tension',
+          speaker: 'Диана де Пуатье',
+          spriteMode: 'catherine_and_diana_half',
+          activeSpeaker: 'Диана де Пуатье',
+          text: 'Красивые слова легко произнести в первый день. Посмотрим, что вы ответите, когда разговор станет совсем недружелюбным.',
+          choices: [
+            {
+              label: '«Достоинство не нуждается в разрешении — моё место здесь по праву» (+1 👑 Власть)',
+              stat: { power: 1 },
+              feedback: 'Вы ответили властно и твёрдо • +1 👑 Власть'
+            },
+            {
+              label: '«Улыбайтесь увереннее, мадам — настоящие намерения редко бывают на поверхности» (+1 🗡️ Интриги)',
+              stat: { intrigue: 1 },
+              feedback: 'Вы ответили тонко и расчётливо • +1 🗡️ Интриги'
+            },
+            {
+              label: '«Холодность свиты не пугает тех, кто умеет чувствовать по-настоящему» (+1 ❤️ Страсть)',
+              stat: { passion: 1 },
+              feedback: 'Вы ответили с живым огнём • +1 ❤️ Страсть'
+            }
+          ]
+        },
+        {
+          id: 'diana_5',
+          bg: 'gallery',
+          mood: 'tension',
+          speaker: 'Диана де Пуатье',
+          spriteMode: 'catherine_and_diana_half',
+          activeSpeaker: 'Диана де Пуатье',
+          text: 'Остро... Не каждая осмеливается говорить так с порога. Свита переглядывается, а Диана чуть склоняет голову.'
+        },
+        {
+          id: 'diana_6',
+          bg: 'gallery',
+          mood: 'tension',
+          speaker: 'Екатерина',
+          spriteMode: 'catherine_and_diana_half',
+          activeSpeaker: 'Екатерина',
+          text: 'Первый разговор состоялся. Пусть знают, что я не стану опускать взгляд.'
+        },
+        {
+          id: 'episode_1_end',
+          bg: 'gallery',
+          mood: 'everyday',
+          speaker: '',
+          spriteMode: 'catherine_and_diana_half',
+          activeSpeaker: '',
+          isEnding: true,
+          text: 'Первая серия завершена. Путь через Париж и карету привёл вас в Лувр, к покоям и гардеробной, а затем — к первой встрече с Дианой де Пуатье.'
+        }
+      ];
+
+      /**
+       * Мелодичный ренессансный синтезатор (Web Audio API):
+       * - 'everyday': певучая лютня/арфа в дорийском/лидийском ладу (D Dorian / F Lydian / A minor)
+       *   с мягким сустейном струнно-флейтового подклада и тёплой реверберацией-эхом
+       * - 'tension': более низкая, сдержанно-тревожная придворная фразировка в эолийском/фригийском
+       *   колорите при появлении Дианы де Пуатье, сохраняющая мелодичность и мягкость тембра
+       */
+      const RenaissanceAudio = (function () {
+        let ctx = null;
+        let masterGain = null;
+        let padBus = null;
+        let pluckBus = null;
+        let delayNode = null;
+        let delayFeedback = null;
+        let delayWet = null;
+        let muted = false;
+        let currentMood = 'everyday';
+        let activeStoryMode = false;
+        let stepTimer = null;
+        let padTimer = null;
+        let stepCounter = 0;
+        let chordIndex = 0;
+
+        // Мелодичные фразы (частоты в Гц): плавные ступенчатые ходы и мягкие квинты/терции
+        const EVERYDAY_MELODY = [
+          293.66, 329.63, 349.23, 440.00, 392.00, 349.23, 329.63, 293.66,
+          349.23, 440.00, 523.25, 493.88, 440.00, 392.00, 349.23, 329.63,
+          261.63, 329.63, 392.00, 440.00, 392.00, 329.63, 293.66, 329.63,
+          293.66, 349.23, 440.00, 587.33, 523.25, 440.00, 392.00, 349.23
+        ];
+
+        const EVERYDAY_CHORDS = [
+          [146.83, 220.00, 349.23], // Dm9 / D Dorian warmth
+          [174.61, 261.63, 440.00], // Fmaj7 / Lydian glow
+          [130.81, 196.00, 329.63], // Cmaj7 / soft cadence
+          [146.83, 220.00, 329.63]  // D Dorian resolution
+        ];
+
+        // Напряжённая, но всё ещё мелодичная и благозвучная придворная фразировка
+        const TENSION_MELODY = [
+          220.00, 233.08, 293.66, 261.63, 220.00, 196.00, 220.00, 233.08,
+          293.66, 329.63, 293.66, 261.63, 220.00, 174.61, 196.00, 220.00,
+          196.00, 220.00, 261.63, 246.94, 220.00, 196.00, 174.61, 196.00,
+          174.61, 220.00, 261.63, 293.66, 261.63, 220.00, 196.00, 174.61
+        ];
+
+        const TENSION_CHORDS = [
+          [110.00, 164.81, 233.08], // A minor / Bb tension
+          [116.54, 174.61, 261.63], // Bb / Gm7 color
+          [98.00, 146.83, 220.00],  // G minor cadence
+          [110.00, 164.81, 220.00]  // A minor resolve
+        ];
+
+        function ensureContext() {
+          try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            if (!ctx) {
+              ctx = new AudioCtx();
+
+              masterGain = ctx.createGain();
+              masterGain.gain.value = muted ? 0 : 0.16;
+
+              pluckBus = ctx.createGain();
+              pluckBus.gain.value = 0.85;
+
+              padBus = ctx.createGain();
+              padBus.gain.value = 0.36;
+
+              // Тёплое мягкое эхо для камерного звучания зала
+              delayNode = ctx.createDelay(1.0);
+              delayNode.delayTime.value = 0.34;
+
+              delayFeedback = ctx.createGain();
+              delayFeedback.gain.value = 0.24;
+
+              const delayFilter = ctx.createBiquadFilter();
+              delayFilter.type = 'lowpass';
+              delayFilter.frequency.value = 1100;
+
+              delayWet = ctx.createGain();
+              delayWet.gain.value = 0.22;
+
+              pluckBus.connect(masterGain);
+              padBus.connect(masterGain);
+
+              pluckBus.connect(delayNode);
+              delayNode.connect(delayFilter);
+              delayFilter.connect(delayWet);
+              delayWet.connect(masterGain);
+
+              delayFilter.connect(delayFeedback);
+              delayFeedback.connect(delayNode);
+
+              masterGain.connect(ctx.destination);
+            }
+            if (ctx.state === 'suspended') {
+              ctx.resume().catch(() => {});
+            }
+            return ctx;
+          } catch (err) {
+            return null;
+          }
+        }
+
+        function playMelodicNote(freq, durationSec, peakGain, isTension) {
+          if (!ctx || !pluckBus || muted || !activeStoryMode) return;
+          try {
+            const now = ctx.currentTime;
+            const oscMain = ctx.createOscillator();
+            const oscSoft = ctx.createOscillator();
+            const filter = ctx.createBiquadFilter();
+            const env = ctx.createGain();
+
+            // Мягкий синус + приглушённый треугольник дают певучий тембр лютни/арфы
+            oscMain.type = 'sine';
+            oscMain.frequency.setValueAtTime(freq, now);
+
+            oscSoft.type = 'triangle';
+            oscSoft.frequency.setValueAtTime(freq * 2, now);
+
+            const softGain = ctx.createGain();
+            softGain.gain.setValueAtTime(isTension ? 0.09 : 0.14, now);
+            softGain.gain.exponentialRampToValueAtTime(0.001, now + durationSec * 0.55);
+
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(isTension ? 950 : 1850, now);
+            filter.frequency.exponentialRampToValueAtTime(isTension ? 360 : 580, now + durationSec);
+
+            env.gain.setValueAtTime(0.0001, now);
+            env.gain.linearRampToValueAtTime(peakGain, now + 0.045);
+            env.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+            oscMain.connect(filter);
+            oscSoft.connect(softGain);
+            softGain.connect(filter);
+            filter.connect(env);
+            env.connect(pluckBus);
+
+            oscMain.start(now);
+            oscSoft.start(now);
+            oscMain.stop(now + durationSec + 0.04);
+            oscSoft.stop(now + durationSec + 0.04);
+          } catch (err) {
+            // Игнорируем ошибку узла
+          }
+        }
+
+        function playChordPad(freqs, durationSec, isTension) {
+          if (!ctx || !padBus || muted || !activeStoryMode) return;
+          try {
+            const now = ctx.currentTime;
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(isTension ? 520 : 880, now);
+
+            const padEnv = ctx.createGain();
+            padEnv.gain.setValueAtTime(0.0001, now);
+            padEnv.gain.linearRampToValueAtTime(isTension ? 0.09 : 0.11, now + 0.75);
+            padEnv.gain.setValueAtTime(isTension ? 0.08 : 0.1, now + Math.max(0.8, durationSec - 0.8));
+            padEnv.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+            filter.connect(padEnv);
+            padEnv.connect(padBus);
+
+            freqs.forEach((f, idx) => {
+              const osc = ctx.createOscillator();
+              osc.type = idx === 0 ? 'triangle' : 'sine';
+              osc.frequency.setValueAtTime(f, now);
+              osc.connect(filter);
+              osc.start(now);
+              osc.stop(now + durationSec + 0.05);
+            });
+          } catch (err) {
+            // Игнорируем ошибку подклада
+          }
+        }
+
+        function scheduleChordLoop() {
+          if (padTimer) {
+            clearTimeout(padTimer);
+            padTimer = null;
+          }
+          if (!activeStoryMode || muted) return;
+
+          const isTension = currentMood === 'tension';
+          const chordDurSec = isTension ? 3.4 : 3.8;
+
+          padTimer = setTimeout(() => {
+            if (!activeStoryMode || muted) return;
+            const audio = ensureContext();
+            if (audio && audio.state === 'running') {
+              const chords = isTension ? TENSION_CHORDS : EVERYDAY_CHORDS;
+              const notes = chords[chordIndex % chords.length];
+              playChordPad(notes, chordDurSec, isTension);
+              chordIndex += 1;
+            }
+            scheduleChordLoop();
+          }, chordDurSec * 1000);
+        }
+
+        function scheduleMelodyLoop() {
+          if (stepTimer) {
+            clearTimeout(stepTimer);
+            stepTimer = null;
+          }
+          if (!activeStoryMode || muted) return;
+
+          const isTension = currentMood === 'tension';
+          const stepMs = isTension ? 460 : 490;
+
+          stepTimer = setTimeout(() => {
+            if (!activeStoryMode || muted) return;
+            const audio = ensureContext();
+            if (audio && audio.state === 'running') {
+              const melody = isTension ? TENSION_MELODY : EVERYDAY_MELODY;
+              const note = melody[stepCounter % melody.length];
+              // Лёгкая динамика по фразе (сильные и слабые доли)
+              const phrasePos = stepCounter % 8;
+              const accent = phrasePos === 0 || phrasePos === 4 ? 0.16 : 0.11;
+              playMelodicNote(note, isTension ? 1.05 : 1.2, isTension ? accent * 0.92 : accent, isTension);
+              stepCounter += 1;
+            }
+            scheduleMelodyLoop();
+          }, stepMs);
+        }
+
+        function setStoryPlayback(enabled, mood) {
+          const prevMood = currentMood;
+          activeStoryMode = Boolean(enabled);
+          if (mood === 'everyday' || mood === 'tension') {
+            currentMood = mood;
+          }
+          if (!activeStoryMode) {
+            if (stepTimer) {
+              clearTimeout(stepTimer);
+              stepTimer = null;
+            }
+            if (padTimer) {
+              clearTimeout(padTimer);
+              padTimer = null;
+            }
+            return;
+          }
+
+          const audio = ensureContext();
+          if (prevMood !== currentMood && audio && audio.state === 'running') {
+            const isTension = currentMood === 'tension';
+            const chords = isTension ? TENSION_CHORDS : EVERYDAY_CHORDS;
+            playChordPad(chords[chordIndex % chords.length], 3.2, isTension);
+          }
+
+          scheduleMelodyLoop();
+          scheduleChordLoop();
+        }
+
+        function toggleMute() {
+          muted = !muted;
+          if (masterGain && ctx) {
+            masterGain.gain.setTargetAtTime(muted ? 0 : 0.16, ctx.currentTime, 0.08);
+          }
+          if (!muted && activeStoryMode) {
+            ensureContext();
+            scheduleMelodyLoop();
+            scheduleChordLoop();
+          } else if (muted) {
+            if (stepTimer) {
+              clearTimeout(stepTimer);
+              stepTimer = null;
+            }
+            if (padTimer) {
+              clearTimeout(padTimer);
+              padTimer = null;
+            }
+          }
+          return muted;
+        }
+
+        function isMuted() {
+          return muted;
+        }
+
+        return {
+          setStoryPlayback,
+          toggleMute,
+          isMuted
+        };
+      })();
+
+      function getDefaultState() {
+        return {
+          diamonds: 10,
+          lastChestClaim: 0,
+          lastQuizClaim: 0,
+          episode1Completed: false,
+          stats: {
+            power: 0,
+            intrigue: 0,
+            passion: 0
+          },
+          outfit: 'blue',
+          ownedOutfits: ['blue'],
+          wardrobeSaidLine: 'Останусь пока в прежнем.',
+          currentStoryId: 'crown_chronicles',
+          currentSeason: 1,
+          currentEpisode: 1,
+          sceneIndex: 0
+        };
+      }
+
+      function loadState() {
+        const fallback = getDefaultState();
+        try {
+          if (typeof localStorage === 'undefined') return fallback;
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+
+          const validOutfit = ['blue', 'pink', 'red'].includes(parsed.outfit) ? parsed.outfit : 'blue';
+          const rawOwned = Array.isArray(parsed.ownedOutfits) ? parsed.ownedOutfits : ['blue'];
+          const cleanedOwned = Array.from(
+            new Set(['blue', ...rawOwned.filter((id) => ['blue', 'pink', 'red'].includes(id)), validOutfit])
+          );
+
+          return {
+            diamonds: typeof parsed.diamonds === 'number' && !Number.isNaN(parsed.diamonds) ? parsed.diamonds : fallback.diamonds,
+            lastChestClaim: typeof parsed.lastChestClaim === 'number' ? parsed.lastChestClaim : 0,
+            lastQuizClaim: typeof parsed.lastQuizClaim === 'number' ? parsed.lastQuizClaim : 0,
+            episode1Completed: Boolean(parsed.episode1Completed),
+            stats: {
+              power: Number(parsed.stats && parsed.stats.power) || 0,
+              intrigue: Number(parsed.stats && parsed.stats.intrigue) || 0,
+              passion: Number(parsed.stats && parsed.stats.passion) || 0
+            },
+            outfit: validOutfit,
+            ownedOutfits: cleanedOwned,
+            wardrobeSaidLine:
+              typeof parsed.wardrobeSaidLine === 'string' && parsed.wardrobeSaidLine.trim()
+                ? parsed.wardrobeSaidLine
+                : validOutfit === 'blue'
+                ? 'Останусь пока в прежнем.'
+                : 'Так-то лучше.',
+            currentStoryId: typeof parsed.currentStoryId === 'string' ? parsed.currentStoryId : 'crown_chronicles',
+            currentSeason: typeof parsed.currentSeason === 'number' && parsed.currentSeason >= 1 ? parsed.currentSeason : 1,
+            currentEpisode: typeof parsed.currentEpisode === 'number' && parsed.currentEpisode >= 1 ? parsed.currentEpisode : 1,
+            sceneIndex:
+              typeof parsed.sceneIndex === 'number' && parsed.sceneIndex >= 0 && parsed.sceneIndex < EPISODE_1_SCENES.length
+                ? parsed.sceneIndex
+                : 0
+          };
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function saveState() {
+        try {
+          if (typeof localStorage === 'undefined') return;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Игнорируем ошибку недоступного хранилища
+        }
+      }
+
+      let state = loadState();
+      let currentScreen = 'menu'; // 'menu' | 'story' | 'episode'
+      let selectedStoryId = state.currentStoryId || 'crown_chronicles';
+      let quizOpen = false;
+      let quickWardrobeOpen = false;
+      let selectorModalOpen = false;
+      let toastMessage = '';
+      let toastTimeout = null;
+      let previewOutfitId = state.outfit || 'blue';
+
+      let quizSession = {
+        questions: [],
+        index: 0,
+        selected: null,
+        correctCount: 0,
+        finished: false
+      };
+
+      function escapeHtml(text) {
+        return String(text ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(msg) {
+        toastMessage = msg;
+        if (toastTimeout) clearTimeout(toastTimeout);
+        render();
+        toastTimeout = setTimeout(() => {
+          toastMessage = '';
+          render();
+        }, 2800);
+      }
+
+      function formatDuration(ms) {
+        const totalSec = Math.max(0, Math.floor(ms / 1000));
+        const hours = Math.floor(totalSec / 3600);
+        const minutes = Math.floor((totalSec % 3600) / 60);
+        const seconds = totalSec % 60;
+        return [hours, minutes, seconds].map((n) => String(n).padStart(2, '0')).join(':');
+      }
+
+      function getChestRemainingMs() {
+        return Math.max(0, (state.lastChestClaim || 0) + COOLDOWN_MS - Date.now());
+      }
+
+      function getQuizRemainingMs() {
+        return Math.max(0, (state.lastQuizClaim || 0) + COOLDOWN_MS - Date.now());
+      }
+
+      function getOutfitMeta(outfitId) {
+        return OUTFITS_CATALOG[outfitId] || OUTFITS_CATALOG.blue;
+      }
+
+      function isOutfitOwned(outfitId) {
+        if (outfitId === 'blue') return true;
+        return Array.isArray(state.ownedOutfits) && state.ownedOutfits.includes(outfitId);
+      }
+
+      function getCatherineHalfSpriteUrl() {
+        return getOutfitMeta(state.outfit).halfImg;
+      }
+
+      function renderChestSvg(active) {
+        const stroke = active ? '#752639' : '#635a52';
+        const lidFill = active ? '#ebd6ae' : '#ebe4d6';
+        const boxFill = active ? '#faf2e1' : '#f4efe6';
+        return `
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0">
+            <path d="M4 10.5C4 8.567 5.567 7 7.5 7H16.5C18.433 7 20 8.567 20 10.5V12H4V10.5Z" fill="${lidFill}" stroke="${stroke}" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M5 12H19V17.5C19 18.8807 17.8807 20 16.5 20H7.5C6.11929 20 5 18.8807 5 17.5V12Z" fill="${boxFill}" stroke="${stroke}" stroke-width="1.7" stroke-linejoin="round"/>
+            <rect x="10.5" y="10.2" width="3" height="4.8" rx="0.8" fill="#a98137" stroke="${stroke}" stroke-width="1.2"/>
+          </svg>
+        `;
+      }
+
+      function renderWardrobeIconSvg() {
+        return `
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0">
+            <rect x="5" y="3" width="14" height="18" rx="2" stroke="currentColor" stroke-width="1.7"/>
+            <line x1="12" y1="3" x2="12" y2="21" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="9.5" cy="12" r="1" fill="currentColor"/>
+            <circle cx="14.5" cy="12" r="1" fill="currentColor"/>
+          </svg>
+        `;
+      }
+
+      function renderPauseIconSvg() {
+        return `
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0">
+            <rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor"/>
+            <rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor"/>
+          </svg>
+        `;
+      }
+
+      function renderMusicIconSvg(muted) {
+        if (muted) {
+          return `
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0">
+              <path d="M11 5L6 9H3V15H6L11 19V5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              <line x1="21" y1="9" x2="15" y2="15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              <line x1="15" y1="9" x2="21" y2="15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          `;
+        }
+        return `
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0">
+            <path d="M11 5L6 9H3V15H6L11 19V5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M15.5 8.5C16.8 9.8 16.8 14.2 15.5 15.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M18.5 6C21 8.5 21 15.5 18.5 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        `;
+      }
+
+      window.vnToggleMusic = function () {
+        const isNowMuted = RenaissanceAudio.toggleMute();
+        showToast(isNowMuted ? 'Мелодия выключена' : 'Ренессансная мелодия включена');
+      };
+
+      window.vnGo = function (screen) {
+        quickWardrobeOpen = false;
+        selectorModalOpen = false;
+        saveState();
+        currentScreen = screen;
+        render();
+      };
+
+      window.vnOpenStory = function (storyId) {
+        selectedStoryId = storyId || 'crown_chronicles';
+        quickWardrobeOpen = false;
+        selectorModalOpen = false;
+        currentScreen = 'story';
+        render();
+      };
+
+      window.vnPauseToMenu = function () {
+        quickWardrobeOpen = false;
+        selectorModalOpen = false;
+        saveState();
+        currentScreen = 'menu';
+        showToast('Прогресс сохранён');
+      };
+
+      window.vnToggleQuickWardrobe = function (open) {
+        quickWardrobeOpen = Boolean(open);
+        render();
+      };
+
+      window.vnEquipOwnedOutfit = function (outfitId) {
+        if (!isOutfitOwned(outfitId)) {
+          showToast('Этот наряд ещё не куплен');
+          return;
+        }
+        state.outfit = outfitId;
+        previewOutfitId = outfitId;
+        saveState();
+        quickWardrobeOpen = false;
+        showToast('Надет наряд: ' + getOutfitMeta(outfitId).name);
+      };
+
+      window.vnToggleSelectorModal = function (open) {
+        selectorModalOpen = Boolean(open);
+        render();
+      };
+
+      window.vnLaunchEpisode = function (seasonNum, episodeNum, restartFromStart) {
+        const story = STORIES_CATALOG.find((s) => s.id === selectedStoryId) || STORIES_CATALOG[0];
+        if (!story || !story.available) {
+          showToast('Эта история ещё в разработке');
+          return;
+        }
+        state.currentStoryId = story.id;
+        state.currentSeason = seasonNum || 1;
+        state.currentEpisode = episodeNum || 1;
+        if (restartFromStart) {
+          state.sceneIndex = 0;
+        }
+        previewOutfitId = state.outfit || 'blue';
+        selectorModalOpen = false;
+        quickWardrobeOpen = false;
+        saveState();
+        currentScreen = 'episode';
+        render();
+      };
+
+      window.vnClaimChest = function () {
+        const left = getChestRemainingMs();
+        if (left > 0) {
+          showToast('Сундук откроется через ' + formatDuration(left));
+          return;
+        }
+        state.diamonds += 3;
+        state.lastChestClaim = Date.now();
+        saveState();
+        showToast('Сундук открыт! Вы получили +3 💎');
+      };
+
+      window.vnStartQuiz = function () {
+        const left = getQuizRemainingMs();
+        if (left > 0) {
+          showToast('Следующий тест будет доступен через ' + formatDuration(left));
+          return;
+        }
+        const shuffled = WORLD_HISTORY_BANK.slice().sort(() => Math.random() - 0.5);
+        quizSession = {
+          questions: shuffled.slice(0, 5),
+          index: 0,
+          selected: null,
+          correctCount: 0,
+          finished: false
+        };
+        quizOpen = true;
+        render();
+      };
+
+      window.vnAnswerQuiz = function (idx) {
+        if (quizSession.finished || quizSession.selected !== null) return;
+        const q = quizSession.questions[quizSession.index];
+        if (!q) return;
+        quizSession.selected = idx;
+        if (idx === q.correct) {
+          quizSession.correctCount += 1;
+        }
+        render();
+      };
+
+      window.vnNextQuizStep = function () {
+        if (quizSession.index + 1 < quizSession.questions.length) {
+          quizSession.index += 1;
+          quizSession.selected = null;
+          render();
+        } else {
+          quizSession.finished = true;
+          state.diamonds += 2;
+          state.lastQuizClaim = Date.now();
+          saveState();
+          render();
+        }
+      };
+
+      window.vnCloseQuiz = function () {
+        quizOpen = false;
+        render();
+      };
+
+      window.vnPreviewWardrobeOutfit = function (outfitId) {
+        if (!OUTFITS_CATALOG[outfitId]) return;
+        previewOutfitId = outfitId;
+        render();
+      };
+
+      window.vnSelectWardrobeOutfit = function (outfitId) {
+        const meta = OUTFITS_CATALOG[outfitId];
+        if (!meta) return;
+
+        const alreadyOwned = isOutfitOwned(outfitId);
+        if (!alreadyOwned && meta.price > 0) {
+          if (state.diamonds < meta.price) {
+            showToast('Недостаточно алмазов (нужно ' + meta.price + ' 💎)');
+            return;
+          }
+          state.diamonds -= meta.price;
+          if (!state.ownedOutfits.includes(outfitId)) {
+            state.ownedOutfits.push(outfitId);
+          }
+          if (meta.stat) {
+            state.stats.power += Number(meta.stat.power) || 0;
+            state.stats.intrigue += Number(meta.stat.intrigue) || 0;
+            state.stats.passion += Number(meta.stat.passion) || 0;
+          }
+        }
+
+        state.outfit = outfitId;
+        previewOutfitId = outfitId;
+        state.wardrobeSaidLine = meta.sayLine.endsWith('.') ? meta.sayLine : meta.sayLine + '.';
+
+        if (state.sceneIndex + 1 < EPISODE_1_SCENES.length) {
+          state.sceneIndex += 1;
+        }
+        saveState();
+
+        if (!alreadyOwned && meta.price > 0) {
+          showToast('Выбран «' + meta.name + '» (-' + meta.price + ' 💎, ' + meta.statText + ')');
+        } else {
+          showToast('Выбран «' + meta.name + '»');
+        }
+      };
+
+      window.vnChooseResponse = function (choiceIndex) {
+        const scene = EPISODE_1_SCENES[state.sceneIndex];
+        if (!scene || !Array.isArray(scene.choices)) return;
+        const opt = scene.choices[choiceIndex];
+        if (!opt) return;
+
+        if (opt.stat) {
+          state.stats.power += Number(opt.stat.power) || 0;
+          state.stats.intrigue += Number(opt.stat.intrigue) || 0;
+          state.stats.passion += Number(opt.stat.passion) || 0;
+        }
+        if (state.sceneIndex + 1 < EPISODE_1_SCENES.length) {
+          state.sceneIndex += 1;
+        }
+        saveState();
+        showToast(opt.feedback || 'Выбор сохранён');
+      };
+
+      window.vnAdvanceScene = function () {
+        const scene = EPISODE_1_SCENES[state.sceneIndex] || EPISODE_1_SCENES[0];
+        if (scene.isWardrobeSelect || Array.isArray(scene.choices)) return;
+
+        if (scene.isEnding) {
+          if (!state.episode1Completed) {
+            state.episode1Completed = true;
+            state.diamonds += 2;
+            showToast('1-я серия завершена! Награда: +2 💎');
+          } else {
+            showToast('1-я серия завершена');
+          }
+          saveState();
+          currentScreen = 'story';
+          render();
+          return;
+        }
+
+        if (state.sceneIndex + 1 < EPISODE_1_SCENES.length) {
+          state.sceneIndex += 1;
+          saveState();
+          render();
+        }
+      };
+
+      window.vnImgError = function (el, label, isSprite) {
+        if (!el || el.dataset.fallbackApplied === '1') return;
+        el.dataset.fallbackApplied = '1';
+        const box = document.createElement('div');
+        box.className = isSprite ? 'fallback-sprite' : 'fallback-box';
+        box.innerHTML = `
+          <span class="text-lg mb-1">${isSprite ? '🎭' : '🏛️'}</span>
+          <span class="text-xs font-semibold">${escapeHtml(label || 'Изображение')}</span>
+        `;
+        if (el.parentNode) {
+          el.parentNode.replaceChild(box, el);
+        }
+      };
+
+      function renderTopBar() {
+        const chestLeft = getChestRemainingMs();
+        const chestReady = chestLeft === 0;
+        const quizLeft = getQuizRemainingMs();
+        const quizReady = quizLeft === 0;
+
+        return `
+          <header class="sticky top-0 z-30 h-[60px] px-3 sm:px-6 flex items-center justify-between gap-2 bg-[#e8e0d2]/95 border-b border-[#cdc2b0] backdrop-blur-sm">
+            <button
+              type="button"
+              onclick="vnGo('menu')"
+              class="flex items-center gap-2 text-left min-w-0"
+            >
+              <span class="w-8 h-8 rounded-lg bg-[#752639]/10 border border-[#752639]/25 flex items-center justify-center text-[#752639] font-serif-renaissance font-bold text-base shrink-0">
+                ⚜
+              </span>
+              <span class="font-serif-renaissance text-lg sm:text-2xl font-bold text-[#221d1a] truncate">
+                Хроники истории
+              </span>
+            </button>
+
+            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+              <div class="panel-warm px-2.5 sm:px-3 py-1.5 flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#221d1a]">
+                <span>💎</span>
+                <span>${state.diamonds}</span>
+              </div>
+
+              <button
+                type="button"
+                onclick="vnClaimChest()"
+                class="btn-secondary-vn px-2.5 sm:px-3 py-1.5 flex items-center gap-1.5 text-xs font-medium ${chestReady ? 'border-[#a98137] text-[#221d1a]' : 'text-[#635a52]'}"
+              >
+                ${renderChestSvg(chestReady)}
+                <span class="hidden sm:inline">${chestReady ? 'Сундук' : formatDuration(chestLeft)}</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="vnStartQuiz()"
+                ${!quizReady ? 'disabled' : ''}
+                class="btn-primary-vn px-2.5 sm:px-3.5 py-1.5 text-xs font-semibold"
+              >
+                ${quizReady ? 'Тест (+2 💎)' : formatDuration(quizLeft)}
+              </button>
+            </div>
+          </header>
+        `;
+      }
+
+      function renderMenuScreen() {
+        const quizLeft = getQuizRemainingMs();
+        const quizReady = quizLeft === 0;
+
+        return `
+          <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+            <!-- Компактная плашка исторического теста -->
+            <section class="panel-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="space-y-1 max-w-xl">
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <span class="font-semibold uppercase tracking-wider text-[#a98137]">
+                    Исторический тест
+                  </span>
+                  <span class="text-[#635a52]">• 5 вопросов по всемирной истории • раз в 5 часов • +2 💎</span>
+                </div>
+                <p class="text-xs sm:text-sm text-[#635a52]">
+                  Ответьте на 5 вопросов по истории разных эпох и получите <strong>+2 💎</strong>.
+                </p>
+              </div>
+
+              <div class="flex items-center gap-3 shrink-0">
+                <span class="text-xs text-[#635a52] font-mono">
+                  ${quizReady ? 'Доступен' : formatDuration(quizLeft)}
+                </span>
+                <button
+                  type="button"
+                  onclick="vnStartQuiz()"
+                  ${!quizReady ? 'disabled' : ''}
+                  class="btn-primary-vn px-4 py-2 text-xs sm:text-sm font-semibold"
+                >
+                  ${quizReady ? 'Пройти (+2 💎)' : 'Недоступно'}
+                </button>
+              </div>
+            </section>
+
+            <!-- Каталог историй -->
+            <section class="space-y-4">
+              <h2 class="font-serif-renaissance text-2xl sm:text-3xl font-bold text-[#221d1a]">
+                Истории
+              </h2>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                ${STORIES_CATALOG.map((story) => {
+                  const hasSaved = story.available && state.sceneIndex > 0 && !EPISODE_1_SCENES[state.sceneIndex]?.isEnding;
+                  return `
+                    <article
+                      onclick="vnOpenStory('${escapeHtml(story.id)}')"
+                      class="panel-card overflow-hidden cursor-pointer flex flex-col hover:border-[#9a783a] transition ${!story.available ? 'opacity-85' : ''}"
+                    >
+                      <div class="aspect-[3/4] w-full bg-[#dcd2c2] overflow-hidden">
+                        ${
+                          story.available
+                            ? `<img
+                                src="${escapeHtml(ASSETS.cover)}"
+                                alt="${escapeHtml(story.title)}"
+                                class="w-full h-full object-cover object-top"
+                                onerror="vnImgError(this, '${escapeHtml(story.title)}', false)"
+                              />`
+                            : `<div class="w-full h-full bg-[#e3dacb] flex flex-col items-center justify-center p-5 text-center border-b border-[#cdc2b0]">
+                                <span class="text-xl text-[#9a783a] mb-2">✦</span>
+                                <span class="text-xs font-semibold uppercase tracking-wider text-[#5c534a]">В разработке</span>
+                                <h3 class="font-serif-renaissance text-lg font-bold text-[#26211d] mt-1.5">
+                                  ${escapeHtml(story.title)}
+                                </h3>
+                              </div>`
+                        }
+                      </div>
+                      <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                        <div>
+                          <p class="text-xs font-semibold text-[#6e2c3e]">${escapeHtml(story.era)}</p>
+                          <h3 class="font-serif-renaissance text-xl font-bold text-[#26211d] mt-0.5">
+                            ${escapeHtml(story.title)}
+                          </h3>
+                          <p class="text-xs sm:text-sm text-[#5c534a] mt-1.5 leading-relaxed">
+                            ${escapeHtml(story.shortDesc)}
+                          </p>
+                        </div>
+                        <div class="pt-2.5 border-t border-[#d8cec0] flex items-center justify-between text-xs sm:text-sm font-semibold text-[#6e2c3e]">
+                          <span>${hasSaved ? 'Продолжить историю' : 'Открыть историю'}</span>
+                          <span>→</span>
+                        </div>
+                      </div>
+                    </article>
+                  `;
+                }).join('')}
+              </div>
+            </section>
+          </main>
+        `;
+      }
+
+      function renderStoryScreen() {
+        const story = STORIES_CATALOG.find((s) => s.id === selectedStoryId) || STORIES_CATALOG[0];
+        const isMainStory = story.available && story.id === 'crown_chronicles';
+        const hasProgress = isMainStory && state.sceneIndex > 0 && !EPISODE_1_SCENES[state.sceneIndex]?.isEnding;
+
+        return `
+          <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button
+                type="button"
+                onclick="vnGo('menu')"
+                class="btn-secondary-vn px-3.5 py-2 text-xs sm:text-sm font-medium"
+              >
+                ← Главное меню
+              </button>
+
+              <button
+                type="button"
+                onclick="vnToggleSelectorModal(true)"
+                class="btn-secondary-vn px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#752639]"
+              >
+                Сезон / Серия / Начать с начала
+              </button>
+            </div>
+
+            <section class="panel-card p-5 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+              <div class="md:col-span-5 space-y-3">
+                <div class="rounded-xl overflow-hidden border border-[#cdc2b0] aspect-[3/4] bg-[#dcd2c2]">
+                  ${
+                    story.available
+                      ? `<img
+                          src="${escapeHtml(ASSETS.cover)}"
+                          alt="${escapeHtml(story.title)} — обложка"
+                          class="w-full h-full object-cover object-top"
+                          onerror="vnImgError(this, '${escapeHtml(story.title)}', false)"
+                        />`
+                      : `<div class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#e3dacb]">
+                          <span class="text-2xl text-[#9a783a] mb-2">✦</span>
+                          <span class="text-xs font-semibold uppercase tracking-wider text-[#5c534a]">В разработке</span>
+                          <span class="font-serif-renaissance text-xl font-bold text-[#26211d] mt-1">${escapeHtml(story.title)}</span>
+                        </div>`
+                  }
+                </div>
+
+                <button
+                  type="button"
+                  onclick="vnToggleSelectorModal(true)"
+                  class="btn-secondary-vn w-full py-2.5 px-3 text-xs sm:text-sm font-semibold flex items-center justify-center gap-2"
+                >
+                  <span>Выбрать сезон / серию или начать сначала</span>
+                </button>
+              </div>
+
+              <div class="md:col-span-7 space-y-5">
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-[#752639]">
+                    ${escapeHtml(story.era)}
+                  </p>
+                  <h1 class="font-serif-renaissance text-3xl sm:text-4xl font-bold text-[#221d1a] mt-1">
+                    ${escapeHtml(story.title)}
+                  </h1>
+                  <p class="font-serif-renaissance text-lg sm:text-xl text-[#3a332d] mt-3 leading-relaxed">
+                    ${escapeHtml(story.fullDesc)}
+                  </p>
+                </div>
+
+                <div class="space-y-2">
+                  <div class="text-xs font-semibold uppercase tracking-wider text-[#635a52]">
+                    Заработанные статы
+                  </div>
+                  <div class="grid grid-cols-3 gap-2.5">
+                    <div class="panel-warm p-3 text-center">
+                      <div class="text-xs text-[#635a52]">👑 Власть</div>
+                      <div class="text-xl font-bold text-[#221d1a] mt-0.5">${state.stats.power}</div>
+                    </div>
+                    <div class="panel-warm p-3 text-center">
+                      <div class="text-xs text-[#635a52]">🗡️ Интриги</div>
+                      <div class="text-xl font-bold text-[#221d1a] mt-0.5">${state.stats.intrigue}</div>
+                    </div>
+                    <div class="panel-warm p-3 text-center">
+                      <div class="text-xs text-[#635a52]">❤️ Страсть</div>
+                      <div class="text-xl font-bold text-[#221d1a] mt-0.5">${state.stats.passion}</div>
+                    </div>
+                  </div>
+                  <div class="text-xs text-[#635a52]">
+                    Наряд: <strong class="text-[#221d1a]">${escapeHtml(getOutfitMeta(state.outfit).name)}</strong>
+                    • Доступно в шкафу: <strong class="text-[#221d1a]">${state.ownedOutfits.map((id) => getOutfitMeta(id).name).join(', ')}</strong>
+                  </div>
+                </div>
+
+                <div class="space-y-2.5">
+                  <div class="panel-warm p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                      <div class="text-xs font-semibold text-[#752639]">Сезон 1 • Серия 1</div>
+                      <div class="font-serif-renaissance text-lg font-bold text-[#221d1a]">
+                        ${story.available ? 'Путь в Лувр, покои и встреча с Дианой' : 'Глава в подготовке'}
+                      </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                      ${
+                        !story.available
+                          ? `<button type="button" disabled class="btn-primary-vn px-4 py-2 text-xs sm:text-sm font-semibold">Скоро</button>`
+                          : hasProgress
+                          ? `
+                            <button
+                              type="button"
+                              onclick="vnLaunchEpisode(1, 1, false)"
+                              class="btn-primary-vn px-4 py-2 text-xs sm:text-sm font-semibold"
+                            >
+                              Продолжить
+                            </button>
+                            <button
+                              type="button"
+                              onclick="vnLaunchEpisode(1, 1, true)"
+                              class="btn-secondary-vn px-3 py-2 text-xs font-medium"
+                            >
+                              Начать с начала
+                            </button>
+                          `
+                          : `
+                            <button
+                              type="button"
+                              onclick="vnLaunchEpisode(1, 1, true)"
+                              class="btn-primary-vn px-4 py-2 text-xs sm:text-sm font-semibold"
+                            >
+                              Начать серию
+                            </button>
+                          `
+                      }
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </main>
+        `;
+      }
+
+      function renderStoryHudButtons() {
+        const muted = RenaissanceAudio.isMuted();
+        return `
+          <div class="flex items-center gap-1.5">
+            <button
+              type="button"
+              onclick="vnToggleMusic()"
+              class="court-btn-subtle p-2 flex items-center justify-center"
+              title="${muted ? 'Включить ренессансную мелодию' : 'Выключить ренессансную мелодию'}"
+              aria-label="${muted ? 'Включить мелодию' : 'Выключить мелодию'}"
+            >
+              ${renderMusicIconSvg(muted)}
+            </button>
+            <button
+              type="button"
+              onclick="vnToggleQuickWardrobe(true)"
+              class="court-btn-subtle p-2 flex items-center justify-center"
+              title="Гардеробная (доступные наряды)"
+              aria-label="Гардеробная"
+            >
+              ${renderWardrobeIconSvg()}
+            </button>
+            <button
+              type="button"
+              onclick="vnPauseToMenu()"
+              class="court-btn-subtle p-2 flex items-center justify-center"
+              title="Пауза — выйти в меню"
+              aria-label="Пауза — выйти в меню"
+            >
+              ${renderPauseIconSvg()}
+            </button>
+          </div>
+        `;
+      }
+
+      function renderWardrobeSelectionView(scene) {
+        const previewMeta = getOutfitMeta(previewOutfitId);
+        const alreadyOwned = isOutfitOwned(previewOutfitId);
+        const canAfford = alreadyOwned || previewMeta.price === 0 || state.diamonds >= previewMeta.price;
+        const speakerName = String(scene.speaker || '').trim();
+
+        return `
+          <div class="wardrobe-stage">
+            <img
+              key="wardrobe-bg"
+              src="${escapeHtml(ASSETS.wardrobe)}"
+              alt="Гардеробная"
+              class="wardrobe-bg"
+              onerror="vnImgError(this, 'Гардеробная', false)"
+            />
+            <div class="wardrobe-scrim"></div>
+
+            <div class="relative z-20 px-3 sm:px-6 pt-3 flex items-center justify-between gap-2">
+              <div class="court-chip px-3 py-1.5 text-xs font-semibold">
+                💎 ${state.diamonds}
+              </div>
+
+              <div class="court-chip px-3 py-1.5 flex items-center gap-2.5 text-xs font-semibold">
+                <span>👑 ${state.stats.power}</span>
+                <span>🗡️ ${state.stats.intrigue}</span>
+                <span>❤️ ${state.stats.passion}</span>
+              </div>
+
+              ${renderStoryHudButtons()}
+            </div>
+
+            <!-- В гардеробной персонаж в полный рост поверх фона Garderob.jpg -->
+            <div class="wardrobe-figure-wrap">
+              <img
+                key="wardrobe-full-${escapeHtml(previewMeta.id)}"
+                src="${escapeHtml(previewMeta.fullImg)}"
+                alt="${escapeHtml(previewMeta.name)}"
+                class="vn-sprite-full"
+                onerror="vnImgError(this, '${escapeHtml(previewMeta.name)}', true)"
+              />
+            </div>
+
+            <div class="relative z-20 px-3 sm:px-6 pb-3 sm:pb-5">
+              <div class="max-w-2xl mx-auto court-frame p-3 sm:p-4 space-y-2.5">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <span class="font-serif-renaissance text-base sm:text-lg font-bold text-[#f8e8c8]">
+                    ${escapeHtml(speakerName || 'Екатерина')}
+                  </span>
+                  <span class="text-[#e7cfa2] font-semibold">
+                    ${alreadyOwned ? 'Куплено' : previewMeta.price === 0 ? 'Бесплатно' : previewMeta.price + ' 💎'}
+                    ${previewMeta.statText !== 'Без доп. стата' ? ' • ' + previewMeta.statText : ''}
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2">
+                  ${Object.values(OUTFITS_CATALOG)
+                    .map((item) => {
+                      const active = previewOutfitId === item.id;
+                      const owned = isOutfitOwned(item.id);
+                      const priceLabel = owned ? 'В шкафу' : item.price === 0 ? 'Бесплатно' : item.price + ' 💎';
+                      return `
+                        <button
+                          type="button"
+                          onclick="vnPreviewWardrobeOutfit('${escapeHtml(item.id)}')"
+                          class="p-2 rounded-lg text-left border transition ${
+                            active
+                              ? 'bg-[#6b1d31] border-[#e5be73] text-[#fff8ea]'
+                              : 'bg-[#190e14]/90 border-[#d0a85c]/35 text-[#efe2ca]'
+                          }"
+                        >
+                          <div class="text-xs font-semibold truncate">${escapeHtml(item.name)}</div>
+                          <div class="text-[11px] opacity-90 mt-0.5">${escapeHtml(priceLabel)}</div>
+                          <div class="text-[10px] text-[#e7cfa2] truncate">${escapeHtml(item.statText)}</div>
+                        </button>
+                      `;
+                    })
+                    .join('')}
+                </div>
+
+                <button
+                  type="button"
+                  ${!canAfford ? 'disabled' : ''}
+                  onclick="vnSelectWardrobeOutfit('${escapeHtml(previewOutfitId)}')"
+                  class="court-btn w-full py-2.5 px-4 text-xs sm:text-sm font-semibold"
+                >
+                  ${
+                    alreadyOwned
+                      ? 'Надеть: ' + escapeHtml(previewMeta.name) + ' (' + escapeHtml(previewMeta.colorLabel) + ')'
+                      : previewMeta.price === 0
+                      ? 'Надеть бесплатно: ' + escapeHtml(previewMeta.name)
+                      : 'Купить и надеть за ' + previewMeta.price + ' 💎: ' + escapeHtml(previewMeta.name) + ' (' + escapeHtml(previewMeta.statText) + ')'
+                  }
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderEpisodeScreen() {
+        const scene = EPISODE_1_SCENES[state.sceneIndex] || EPISODE_1_SCENES[0];
+
+        if (scene.isWardrobeSelect) {
+          return renderWardrobeSelectionView(scene);
+        }
+
+        const bgUrl = ASSETS[scene.bg] || ASSETS.paris;
+        const hasChoices = Array.isArray(scene.choices) && scene.choices.length > 0;
+        const halfCatherineUrl = getCatherineHalfSpriteUrl();
+        const speakerName = String(scene.speaker || '').trim();
+        const displayText = scene.isWardrobeReaction ? state.wardrobeSaidLine : scene.text;
+
+        // Определяем, кто говорит в диалоге двух персонажей, чтобы приглушить тенью неактивного собеседника
+        const activeWho = scene.activeSpeaker !== undefined ? scene.activeSpeaker : speakerName;
+        const catherineFocusClass =
+          !activeWho || activeWho === 'Екатерина' ? 'sprite-active' : 'sprite-muted';
+        const dianaFocusClass =
+          !activeWho || activeWho === 'Диана де Пуатье' ? 'sprite-active' : 'sprite-muted';
+
+        let spritesHtml = '';
+        if (scene.spriteMode === 'catherine_half') {
+          spritesHtml = `
+            <div class="vn-characters" key="char-cat-${escapeHtml(state.outfit)}">
+              <img
+                src="${escapeHtml(halfCatherineUrl)}"
+                alt="Екатерина"
+                class="vn-sprite-half sprite-active"
+                onerror="vnImgError(this, 'Екатерина', true)"
+              />
+            </div>
+          `;
+        } else if (scene.spriteMode === 'maid') {
+          spritesHtml = `
+            <div class="vn-characters" key="char-maid">
+              <img
+                src="${escapeHtml(ASSETS.maid)}"
+                alt="Служанка"
+                class="vn-sprite-half sprite-active"
+                onerror="vnImgError(this, 'Служанка', true)"
+              />
+            </div>
+          `;
+        } else if (scene.spriteMode === 'catherine_and_diana_half') {
+          spritesHtml = `
+            <div class="vn-characters gap-3 sm:gap-8 px-2" key="char-pair-${escapeHtml(state.outfit)}">
+              <img
+                src="${escapeHtml(halfCatherineUrl)}"
+                alt="Екатерина"
+                class="vn-sprite-pair-half ${catherineFocusClass}"
+                onerror="vnImgError(this, 'Екатерина', true)"
+              />
+              <img
+                src="${escapeHtml(ASSETS.diana)}"
+                alt="Диана де Пуатье"
+                class="vn-sprite-pair-half ${dianaFocusClass}"
+                onerror="vnImgError(this, 'Диана де Пуатье', true)"
+              />
+            </div>
+          `;
+        }
+
+        const choicesHtml = hasChoices
+          ? `
+            <div class="space-y-1.5 mb-2">
+              ${scene.choices
+                .map(
+                  (opt, idx) => `
+                  <button
+                    type="button"
+                    onclick="vnChooseResponse(${idx})"
+                    class="w-full court-frame px-4 py-2.5 text-left text-xs sm:text-sm font-medium hover:border-[#e6bf73] transition flex items-center justify-between gap-3"
+                  >
+                    <span>${escapeHtml(opt.label)}</span>
+                    <span class="text-[#e7cfa2] text-xs font-semibold shrink-0">Выбрать</span>
+                  </button>
+                `
+                )
+                .join('')}
+            </div>
+          `
+          : '';
+
+        const nameplateHtml = speakerName
+          ? `
+            <div class="inline-flex items-center court-nameplate px-3.5 py-1 mb-1.5">
+              <span class="font-serif-renaissance text-base sm:text-lg font-bold tracking-wide">
+                ${escapeHtml(speakerName)}
+              </span>
+            </div>
+          `
+          : '';
+
+        return `
+          <div class="vn-stage">
+            <img
+              key="bg-${escapeHtml(scene.bg)}"
+              src="${escapeHtml(bgUrl)}"
+              alt="Сцена"
+              class="vn-bg"
+              onerror="vnImgError(this, 'Сцена', false)"
+            />
+            <div class="vn-vignette"></div>
+
+            <div class="relative z-20 px-3 sm:px-6 pt-3 flex items-center justify-between gap-2">
+              <div class="court-chip px-3 py-1.5 flex items-center gap-2.5 text-xs font-semibold">
+                <span>👑 ${state.stats.power}</span>
+                <span>🗡️ ${state.stats.intrigue}</span>
+                <span>❤️ ${state.stats.passion}</span>
+              </div>
+
+              ${renderStoryHudButtons()}
+            </div>
+
+            ${spritesHtml}
+
+            <div class="vn-bottom-blend"></div>
+
+            <div class="fixed bottom-0 inset-x-0 z-20 px-3 sm:px-6 pb-3 sm:pb-5 pointer-events-none">
+              <div class="max-w-3xl mx-auto pointer-events-auto max-h-[62dvh] overflow-y-auto">
+                ${choicesHtml}
+
+                ${nameplateHtml}
+
+                <div
+                  onclick="${!hasChoices ? 'vnAdvanceScene()' : ''}"
+                  class="court-frame p-3.5 sm:p-5 ${!hasChoices ? 'cursor-pointer' : ''}"
+                >
+                  <p class="font-serif-renaissance text-lg sm:text-2xl text-[#fbf3e4] leading-snug sm:leading-relaxed">
+                    ${escapeHtml(displayText)}
+                  </p>
+
+                  ${
+                    !hasChoices
+                      ? `
+                        <div class="mt-3 pt-2.5 border-t border-[#d0a85c]/25 flex items-center justify-end">
+                          <button
+                            type="button"
+                            onclick="event.stopPropagation(); vnAdvanceScene();"
+                            class="court-btn px-3.5 py-1.5 text-xs font-semibold"
+                          >
+                            ${scene.isEnding ? 'Завершить серию' : 'Далее →'}
+                          </button>
+                        </div>
+                      `
+                      : ''
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderQuickWardrobeModal() {
+        if (!quickWardrobeOpen) return '';
+
+        return `
+          <div class="fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4">
+            <div class="court-frame max-w-md w-full p-5 space-y-4">
+              <div class="flex items-center justify-between border-b border-[#d0a85c]/30 pb-2.5">
+                <div>
+                  <div class="text-[11px] uppercase tracking-wider text-[#e7cfa2]">Гардеробная</div>
+                  <h3 class="font-serif-renaissance text-xl font-bold text-[#fbf3e4]">
+                    Доступные наряды
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onclick="vnToggleQuickWardrobe(false)"
+                  class="court-btn-subtle px-2.5 py-1 text-xs"
+                >
+                  ✕
+                </button>
+              </div>
+
+              <div class="space-y-2">
+                ${Object.values(OUTFITS_CATALOG)
+                  .map((item) => {
+                    const owned = isOutfitOwned(item.id);
+                    const equipped = state.outfit === item.id;
+                    return `
+                      <div class="p-3 rounded-xl border flex items-center justify-between gap-3 ${
+                        owned
+                          ? 'bg-[#25131b]/90 border-[#d0a85c]/45 text-[#fbf3e4]'
+                          : 'bg-[#120b0f]/75 border-[#7a643d]/25 text-[#8f8069]'
+                      }">
+                        <div>
+                          <div class="text-sm font-semibold">${escapeHtml(item.name)}</div>
+                          <div class="text-xs opacity-85">
+                            ${escapeHtml(item.colorLabel)} • ${owned ? (equipped ? 'Надето' : 'Куплено') : 'Не куплено'}
+                          </div>
+                        </div>
+                        ${
+                          owned
+                            ? `<button
+                                type="button"
+                                onclick="vnEquipOwnedOutfit('${escapeHtml(item.id)}')"
+                                class="${equipped ? 'court-btn-subtle' : 'court-btn'} px-3 py-1.5 text-xs font-semibold shrink-0"
+                              >
+                                ${equipped ? 'Выбрано' : 'Надеть'}
+                              </button>`
+                            : `<span class="text-xs font-semibold px-2.5 py-1 rounded-lg border border-[#7a643d]/30 shrink-0">
+                                Закрыто (${item.price} 💎)
+                              </span>`
+                        }
+                      </div>
+                    `;
+                  })
+                  .join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderSeasonEpisodeModal() {
+        if (!selectorModalOpen) return '';
+        const story = STORIES_CATALOG.find((s) => s.id === selectedStoryId) || STORIES_CATALOG[0];
+
+        return `
+          <div class="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+            <div class="panel-card max-w-md w-full p-5 sm:p-6 space-y-4">
+              <div class="flex items-center justify-between border-b border-[#efe7d6] pb-3">
+                <div>
+                  <div class="text-xs font-semibold text-[#752639]">${escapeHtml(story.title)}</div>
+                  <h3 class="font-serif-renaissance text-2xl font-bold text-[#221d1a]">
+                    Выбор сезона и серии
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onclick="vnToggleSelectorModal(false)"
+                  class="btn-secondary-vn px-2.5 py-1 text-xs"
+                >
+                  ✕
+                </button>
+              </div>
+
+              <div class="panel-warm p-3.5 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-wider text-[#752639]">Сезон 1 • Серия 1</span>
+                </div>
+                <div class="font-serif-renaissance text-lg font-bold text-[#221d1a]">
+                  ${story.available ? 'Путь в Лувр, покои и встреча с Дианой' : 'Глава в подготовке'}
+                </div>
+                <div class="pt-2 flex flex-wrap gap-2">
+                  ${
+                    story.available
+                      ? `
+                        <button
+                          type="button"
+                          onclick="vnLaunchEpisode(1, 1, false)"
+                          class="btn-primary-vn px-3.5 py-2 text-xs font-semibold"
+                        >
+                          Продолжить серию 1
+                        </button>
+                        <button
+                          type="button"
+                          onclick="vnLaunchEpisode(1, 1, true)"
+                          class="btn-secondary-vn px-3.5 py-2 text-xs font-semibold"
+                        >
+                          Начать историю с начала
+                        </button>
+                      `
+                      : `
+                        <button type="button" disabled class="btn-primary-vn px-3.5 py-2 text-xs font-semibold">
+                          В разработке
+                        </button>
+                      `
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderQuizModal() {
+        if (!quizOpen) return '';
+
+        if (quizSession.finished) {
+          return `
+            <div class="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
+              <div class="panel-card max-w-md w-full p-6 space-y-4 text-center">
+                <div class="text-3xl">📜</div>
+                <h3 class="font-serif-renaissance text-2xl font-bold text-[#221d1a]">
+                  Исторический тест завершён
+                </h3>
+                <p class="text-sm text-[#635a52]">
+                  Верных ответов: <strong class="text-[#221d1a]">${quizSession.correctCount} из ${quizSession.questions.length}</strong>.
+                </p>
+                <div class="panel-warm py-2.5 px-4 text-base font-bold text-[#752639]">
+                  Награда зачислена: +2 💎
+                </div>
+                <p class="text-xs text-[#635a52]">
+                  Следующий тест по всемирной истории откроется через 5 часов.
+                </p>
+                <button
+                  type="button"
+                  onclick="vnCloseQuiz()"
+                  class="btn-primary-vn w-full py-2.5 text-sm font-semibold"
+                >
+                  Вернуться к игре
+                </button>
+              </div>
+            </div>
+          `;
+        }
+
+        const q = quizSession.questions[quizSession.index];
+        if (!q) return '';
+        const answered = quizSession.selected !== null;
+
+        return `
+          <div class="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4 overflow-y-auto">
+            <div class="panel-card max-w-xl w-full p-5 sm:p-6 space-y-4 my-auto">
+              <div class="flex items-center justify-between gap-2 border-b border-[#efe7d6] pb-3">
+                <div>
+                  <div class="text-xs font-semibold text-[#752639]">
+                    Вопрос ${quizSession.index + 1} из ${quizSession.questions.length} • ${escapeHtml(q.era)}
+                  </div>
+                  <h3 class="font-serif-renaissance text-xl font-bold text-[#221d1a]">
+                    Исторический тест
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onclick="vnCloseQuiz()"
+                  class="btn-secondary-vn px-2.5 py-1 text-xs"
+                >
+                  ✕
+                </button>
+              </div>
+
+              <p class="font-serif-renaissance text-xl sm:text-2xl text-[#221d1a] leading-snug">
+                ${escapeHtml(q.question)}
+              </p>
+
+              <div class="space-y-2">
+                ${q.options
+                  .map((opt, idx) => {
+                    let styleClass = 'btn-secondary-vn text-[#221d1a]';
+                    if (answered) {
+                      if (idx === q.correct) {
+                        styleClass = 'bg-emerald-50 border border-emerald-600 text-emerald-950 rounded-[10px]';
+                      } else if (idx === quizSession.selected) {
+                        styleClass = 'bg-rose-50 border border-rose-600 text-rose-950 rounded-[10px]';
+                      } else {
+                        styleClass = 'bg-[#f6f1e7] border border-[#e1d7c4] text-[#968c82] rounded-[10px]';
+                      }
+                    }
+                    return `
+                      <button
+                        type="button"
+                        ${answered ? 'disabled' : ''}
+                        onclick="vnAnswerQuiz(${idx})"
+                        class="w-full px-4 py-3 text-left text-sm font-medium transition flex items-center justify-between gap-2 ${styleClass}"
+                      >
+                        <span>${escapeHtml(opt)}</span>
+                        ${answered && idx === q.correct ? '<span>✓</span>' : ''}
+                        ${answered && idx === quizSession.selected && idx !== q.correct ? '<span>✕</span>' : ''}
+                      </button>
+                    `;
+                  })
+                  .join('')}
+              </div>
+
+              ${
+                answered
+                  ? `
+                    <div class="panel-warm p-3.5 text-xs sm:text-sm text-[#3a332d] space-y-3">
+                      <p><strong class="text-[#221d1a]">Справка:</strong> ${escapeHtml(q.note)}</p>
+                      <div class="flex justify-end">
+                        <button
+                          type="button"
+                          onclick="vnNextQuizStep()"
+                          class="btn-primary-vn px-4 py-2 text-xs sm:text-sm font-semibold"
+                        >
+                          ${quizSession.index + 1 < quizSession.questions.length ? 'Следующий вопрос →' : 'Завершить и забрать +2 💎'}
+                        </button>
+                      </div>
+                    </div>
+                  `
+                  : ''
+              }
+            </div>
+          </div>
+        `;
+      }
+
+      function render() {
+        const appEl = document.getElementById('app');
+        if (!appEl) return;
+
+        try {
+          let screenHtml = '';
+          const activeScene = EPISODE_1_SCENES[state.sceneIndex] || EPISODE_1_SCENES[0];
+
+          if (currentScreen === 'story') {
+            RenaissanceAudio.setStoryPlayback(false, 'everyday');
+            screenHtml = renderStoryScreen();
+          } else if (currentScreen === 'episode') {
+            RenaissanceAudio.setStoryPlayback(true, activeScene.mood || 'everyday');
+            screenHtml = renderEpisodeScreen();
+          } else {
+            RenaissanceAudio.setStoryPlayback(false, 'everyday');
+            screenHtml = renderMenuScreen();
+          }
+
+          const toastHtml = toastMessage
+            ? `
+              <div class="fixed bottom-5 right-4 sm:right-6 z-50 panel-card px-4 py-2.5 text-xs sm:text-sm font-medium text-[#221d1a] border-[#a98137] toast-notice pointer-events-none">
+                ${escapeHtml(toastMessage)}
+              </div>
+            `
+            : '';
+
+          appEl.innerHTML =
+            renderTopBar() +
+            screenHtml +
+            renderQuickWardrobeModal() +
+            renderSeasonEpisodeModal() +
+            renderQuizModal() +
+            toastHtml;
+        } catch (err) {
+          RenaissanceAudio.setStoryPlayback(false, 'everyday');
+          appEl.innerHTML = `
+            <div class="p-6 max-w-lg mx-auto my-10 panel-card space-y-3">
+              <h2 class="font-serif-renaissance text-2xl font-bold text-[#752639]">Экран восстановлен</h2>
+              <p class="text-sm text-[#635a52]">Произошла ошибка отрисовки, но игра продолжает работу.</p>
+              <button type="button" onclick="location.reload()" class="btn-primary-vn px-4 py-2 text-xs font-semibold">
+                Обновить страницу
+              </button>
+            </div>
+          `;
+        }
+      }
+
+      setInterval(() => {
+        if (currentScreen === 'menu' && !quizOpen) {
+          render();
+        }
+      }, 1000);
+
+      render();
+    })();
+  </script>
+</body>
+</html>
